@@ -14,12 +14,25 @@
 <dialog id="details" aria-labelledby="detail-title"><button id="close-details" class="close" aria-label="Close book details">Close ×</button><div id="detail-content"></div></dialog>
 <footer class="site-footer">
   <div class="footer-inner">
-      <p class="footer-copyright">&copy; <span id="copyright-year"></span> Samson Odunaiya- WDD330</p>
-      <div class="footer-sources" aria-label="Book sources">
+    <div class="footer-top">
+      <div class="footer-identity">
+        <a class="footer-brand" href="#discover"><img src="icon.svg" alt="" width="36" height="36">My Reading Shelf</a>
+        <p>Read at your own pace.</p>
+      </div>
+      <div class="footer-sources">
+        <p class="footer-label">Book sources</p>
         <a href="https://openlibrary.org">Open Library</a>
         <a href="https://books.google.com">Google Books</a>
       </div>
-      <time id="footer-clock" aria-label="Local date and time"></time>
+      <div class="footer-datetime">
+        <p class="footer-label">Your local date and time</p>
+        <time id="footer-clock"></time>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; <span id="copyright-year"></span> Samson Odunaiya- WDD330</p>
+      <p class="footer-storage">Saved in this browser. Clearing browser storage removes your books and notes.</p>
+    </div>
   </div>
 </footer>
 <script src="js/footer.js?v=1" defer></script>
