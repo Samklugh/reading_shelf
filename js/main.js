@@ -4,6 +4,15 @@ import {ShelfStore} from './ShelfStore.mjs';
 import {statuses, selectShelf} from './BookModel.mjs';
 import {element, cover, safeLink} from './ui.mjs';
 const $ = selector => document.querySelector(selector);
+const clockFormat = new Intl.DateTimeFormat(undefined, {dateStyle:'full', timeStyle:'medium'});
+function updateFooterClock() {
+  const now = new Date();
+  $('#footer-clock').dateTime = now.toISOString();
+  $('#footer-clock').textContent = clockFormat.format(now);
+  $('#copyright-year').textContent = now.getFullYear();
+}
+updateFooterClock();
+setInterval(updateFooterClock, 1000);
 // Access storage lazily so blocked browser storage does not prevent discovery.
 const store = new ShelfStore({getItem:key => localStorage.getItem(key), setItem:(key,value) => localStorage.setItem(key,value)});
 let query = '', page = 1, searchController, detailVersion = 0, feedbackTimer;
