@@ -2,54 +2,23 @@
 .site-footer {
   border-top: 1px solid #deded4;
   background: #f0eee5;
-  padding: 2.5rem 1.5rem 1.5rem;
-  font-size: .9rem;
+  padding: 1.1rem 1.5rem;
+  color: #51616c;
+  font-size: .85rem;
 }
-.footer-inner { max-width: 1112px; margin: 0 auto; }
-.footer-top {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
-  padding-bottom: 2rem;
-}
-.footer-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: .7rem;
-  font: 700 1.25rem Georgia, serif;
-  text-decoration: none;
-}
-.footer-identity p { margin: .65rem 0 0; color: #51616c; }
-.footer-label {
-  margin: 0 0 .6rem;
-  color: #17324d;
-  font-size: .75rem;
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-}
-.footer-sources a { display: block; width: fit-content; padding: .25rem 0; }
-.footer-datetime { text-align: right; }
-#footer-clock { display: block; color: #243746; font-variant-numeric: tabular-nums; }
-.footer-bottom {
+.footer-inner {
+  max-width: 1112px;
+  margin: 0 auto;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: baseline;
-  gap: .75rem 2rem;
-  border-top: 1px solid #d4d5ca;
-  padding-top: 1.25rem;
-  font-size: .8rem;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
 }
-.footer-bottom p { margin: 0; }
-.footer-copyright { color: #17324d; }
-.footer-storage { max-width: 440px; text-align: right; color: #51616c; }
+.footer-copyright { margin: 0; }
+.footer-sources { display: flex; align-items: center; gap: 1rem; }
+.footer-sources a { display: inline-flex; align-items: center; min-height: 44px; }
+#footer-clock { white-space: nowrap; font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) {
-  .footer-top { grid-template-columns: 1fr 1fr; gap: 1.75rem; }
-  .footer-identity { grid-column: 1 / -1; }
-  .footer-bottom { flex-direction: column; align-items: flex-start; }
-  .footer-storage { text-align: left; }
-}
-@media (max-width: 420px) {
-  .footer-top { grid-template-columns: 1fr; }
-  .footer-datetime { text-align: left; }
+  .footer-inner { justify-content: center; text-align: center; }
 }
