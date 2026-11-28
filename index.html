@@ -12,6 +12,28 @@
 <p id="feedback" role="status" aria-live="polite"></p>
 </main>
 <dialog id="details" aria-labelledby="detail-title"><button id="close-details" class="close" aria-label="Close book details">Close ×</button><div id="detail-content"></div></dialog>
-<footer><span>My Reading Shelf · Read at your own pace.</span><span>Catalog: <a href="https://openlibrary.org">Open Library</a> · Additional details: <a href="https://books.google.com">Google Books</a></span><span>&copy; <span id="copyright-year"></span> Samson Odunaiya- WDD330</span><span>Current date and time: <time id="footer-clock"></time></span><small>Your shelf lives in this browser. Clearing browser storage removes saved books and notes.</small></footer>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-identity">
+        <a class="footer-brand" href="#discover"><img src="icon.svg" alt="" width="36" height="36">My Reading Shelf</a>
+        <p>Read at your own pace.</p>
+      </div>
+      <div class="footer-sources">
+        <p class="footer-label">Book sources</p>
+        <a href="https://openlibrary.org">Open Library</a>
+        <a href="https://books.google.com">Google Books</a>
+      </div>
+      <div class="footer-datetime">
+        <p class="footer-label">Your local date and time</p>
+        <time id="footer-clock"></time>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copyright">&copy; <span id="copyright-year"></span> Samson Odunaiya- WDD330</p>
+      <p class="footer-storage">Saved in this browser. Clearing browser storage removes your books and notes.</p>
+    </div>
+  </div>
+</footer>
 <script src="js/footer.js?v=1" defer></script>
 </body></html>
