@@ -1,6 +1,6 @@
 (() => {
-  const clock = document.getElementById('footer-clock');
-  const year = document.getElementById('copyright-year');
+  const clock = document.getElementById("footer-clock");
+  const year = document.getElementById("copyright-year");
   function updateClock() {
     const now = new Date();
     clock.dateTime = now.toISOString();
