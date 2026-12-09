@@ -1,0 +1,77 @@
+W07 RECORDING AND SUBMISSION GUIDE
+Samson Odunaiya
+9 December 2026
+
+PUBLIC LINKS
+Application: https://samklugh.github.io/reading_shelf/
+Source: https://github.com/Samklugh/reading_shelf
+Trello: https://trello.com/b/Rmb62oIP/my-reading-shelf
+
+BEFORE RECORDING
+Open the public app, repository, and project board in separate tabs. Increase your editor font size. Use Loom, OBS, or another screen recorder; show your face at the beginning. Practice the actions below once, then record approximately five minutes. Review the code and change any wording that does not reflect your own understanding. This script is a preparation aid, not evidence that the recording or personal learning has already occurred.
+
+0:00 TO 0:30  INTRODUCTION WITH YOUR FACE VISIBLE
+Show the live application and its URL.
+
+"Hello, my name is Samson Odunaiya. This is My Reading Shelf, my WDD 330 final project. The application helps readers discover books and organize a personal reading list. It uses HTML, CSS, and vanilla JavaScript modules. My project includes external APIs, dynamic content, event handling, and local storage. I used coding assistance during development, and I will explain the main parts of the implementation as I demonstrate them."
+
+0:30 TO 1:20  SEARCH AND THE FIRST API
+Search for Pride and Prejudice. Show results and pagination. Open a matching Jane Austen book.
+Switch briefly to js/open-library-service.mjs, then return to the app.
+
+"The search form accepts a title, author, or ISBN. Submitting it starts a request to Open Library. The service builds the query with URLSearchParams and requests twelve records for the current page. The results are JSON, and the book model converts them into the common fields used by the interface. JavaScript creates the result cards after the response arrives. The application also handles empty results, timeouts, and a retry action. A new search cancels the previous request so an older response cannot replace newer results."
+
+1:20 TO 2:00  DETAILS AND THE SECOND API
+Show the book description and About the author section. Open js/author-service.mjs and the authorDetails call in js/main.js.
+
+"The details dialog uses the Open Library work record for the book description. A separate request to Wikipedia's MediaWiki API supplies author information. The author service follows redirects, handles missing and ambiguous pages, and returns plain text with the source URL. The page attributes the biography to Wikipedia contributors and links to the article and license. This second request runs independently, so an unavailable biography does not prevent saving a book. Google Books enrichment is optional; I am demonstrating Open Library and Wikipedia as the two active services."
+
+2:00 TO 3:05  SHELF AND LOCAL STORAGE
+Add the book twice to show duplicate prevention. Close details, open My shelf, change status to Reading, enter a short note and rating, and save. Reload to demonstrate persistence. Show status filtering and title sorting. If practical, prepare a second book before recording.
+Show js/shelf-store.mjs briefly.
+
+"My shelf is stored in this browser. ShelfStore reads and writes a versioned JSON entry in localStorage. It prevents duplicate catalog records or matching ISBNs. Updating a record validates the reading status, note length, and whole-number rating before writing. After reloading, the saved book and its notes remain. The filter and sort controls select the displayed records without changing the stored source array. If storage is blocked, full, or corrupt, the application reports the problem. There is no account or cross-device synchronization."
+
+3:05 TO 3:45  CSS AND EVENTS
+Hover over primary and Remove buttons. Demonstrate keyboard Tab focus. Narrow the browser and show the grid reflow. Open style.css at the button transitions and reduced-motion rules.
+
+"The layout uses a responsive grid and a small-screen media query. Primary buttons transition from green to amber; removal buttons have a distinct crimson hover state. Transform and shadow changes provide hover and pressed feedback. Disabled buttons do not animate, keyboard users receive a visible focus outline, and reduced-motion preferences remove movement. The feedback message also has a CSS keyframe animation. Submit, click, change, hashchange, and storage events connect these interface actions to application behavior."
+
+3:45 TO 4:30  VALIDATION AND TROUBLESHOOTING
+Run npm test, npm run lint, and npm run check in a terminal. Show tests/shelf.test.mjs and tests/author.test.mjs. Discuss one test rather than reading the terminal.
+
+"The automated tests cover persistence, duplicate prevention, invalid updates, removal, corrupt storage, normalization, filtering, and author API responses. For example, an invalid rating must not alter an existing record. Author tests also reject ambiguous or unsafe source records. ESLint checks the JavaScript, and the syntax check verifies the entry module. Live HTTP checks separately verified title, author, and ISBN searches plus the Wikipedia request. Those checks support the implementation, while the browser demonstration shows the actual user flow."
+
+4:30 TO 5:00  DOCUMENTS AND CONCLUSION
+Show the development documents and Trello board. Describe their actual current state; do not claim an update that has not been made.
+
+"The Skills Development document links each objective to the working application and the relevant public source files. My professional record includes the earlier cart and product-sort work as well as this final project. The code is separated into services, a model, storage, UI helpers, and the event-driven entry module. The final application and source are publicly accessible. Thank you for watching."
+
+TRELLO UPDATES TO APPLY
+Direct board editing was unavailable in this session. Create Done, In review, and To do lists or equivalent status labels. Preserve the existing cards and record these accurate updates:
+
+- Set up repository and Vite build: rename to "Set up static vanilla JavaScript project and document start, test, check, and lint commands." No Vite build is needed for this static app. Mark Done after confirming the commands locally.
+- Create Trello lists and cards: In review until status lists and completion criteria are updated.
+- Build shared header, navigation, footer, semantic structure, and responsive styles: In review pending the manual mobile and keyboard pass.
+- Verify Open Library search and pagination: HTTP title, author, and ISBN checks passed; verify the next/previous buttons in the browser before marking Done.
+- Configure restricted Google Books key: To do while js/config.js is blank. Note that Open Library plus Wikipedia now supply two active APIs; Google Books is optional.
+- Normalize identifiers and optional fields: Done based on model implementation and tests.
+- Implement search validation, result cards, pagination, and state preservation: In review pending the browser pass.
+- Build details view with source labels and fallbacks: In review pending a live browser demonstration of descriptions and author information.
+- Deploy prototype and verify API requests from hosted origin: Public HTTP and cross-origin response checks passed; confirm in browser before marking Done.
+- Fine tune CSS and styling: implementation complete; In review pending visual checks.
+- Verify API is working well: automated and live HTTP checks passed; In review pending browser confirmation.
+- Test the page: keep In review until the following manual checks are complete.
+- Add "Record and publish five-minute screen-and-face demo" and "Add video URL and upload both documents to Canvas" as To do.
+
+MANUAL BROWSER CHECKS STILL REQUIRED
+1. Open the live app without signing in. Search by title, author, and ISBN; test next/previous and empty results.
+2. Open details, verify the book and author source labels, then add a book and confirm duplicate feedback.
+3. Save a status, note, and rating. Reload and verify persistence, filtering, sorting, and confirmed removal.
+4. Use only the keyboard. Verify visible focus, modal focus, Escape to close, and focus after shelf changes.
+5. Check at desktop and approximately 390px mobile width; verify no horizontal scrolling and that all buttons remain usable.
+6. Test offline search and unavailable storage, and inspect the browser console for errors.
+7. Run HTML/CSS validation and an accessibility audit. Address any findings before claiming the standards requirement is complete.
+
+FINAL SUBMISSION
+Review the proposed professional ratings and descriptions. Record and publish the video. Test its URL in a private window. Replace the clearly marked Video Link entry in the Skills Development document with that public URL. Update Trello. Open every document link as a signed-out visitor, then upload both Word documents to Canvas. The documents are not a complete submission while the video link is pending.
